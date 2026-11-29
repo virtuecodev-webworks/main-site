@@ -226,6 +226,64 @@ export function ProjectForm({ project, className }: ProjectFormProps) {
         </div>
       </section>
 
+      <section className="surface flex flex-col gap-5 p-6">
+        <div>
+          <h2 className="text-base font-semibold">Case Study &amp; Redesign Details (Optional)</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Fill these in for real client builds and website redesigns. Leave &ldquo;Result&rdquo; blank until you have a verified outcome.
+          </p>
+        </div>
+
+        <MediaUploader
+          name="beforeImagePath"
+          label="Before Screenshot (for redesigns)"
+          hint="Upload the client's old website screenshot. Leave empty if this was a brand-new build."
+          folder="projects/before"
+          maxFiles={1}
+          initialPaths={project?.before_image_path ? [project.before_image_path] : []}
+        />
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="The Problem" name="problem" errors={fieldErrors.problem}>
+            <Textarea
+              id="pf-problem"
+              name="problem"
+              rows={3}
+              maxLength={2000}
+              defaultValue={project?.problem ?? ''}
+              placeholder="What was broken, slow, or confusing on their old site?"
+            />
+          </Field>
+
+          <Field label="What Changed" name="whatChanged" errors={fieldErrors.whatChanged}>
+            <Textarea
+              id="pf-whatChanged"
+              name="whatChanged"
+              rows={3}
+              maxLength={2000}
+              defaultValue={project?.what_changed ?? ''}
+              placeholder="What did you rebuild or improve?"
+            />
+          </Field>
+        </div>
+
+        <Field
+          label="Real Result (only shown when filled)"
+          name="result"
+          hint="Only add a real, verified result from the client."
+          errors={fieldErrors.result}
+        >
+          <Textarea
+            id="pf-result"
+            name="result"
+            rows={2}
+            maxLength={1000}
+            defaultValue={project?.result ?? ''}
+            placeholder="e.g. Client started getting online bookings within the first week."
+          />
+        </Field>
+      </section>
+
       <section className="surface flex flex-col gap-6 p-6">
         <ToggleRow
           id="pf-featured"

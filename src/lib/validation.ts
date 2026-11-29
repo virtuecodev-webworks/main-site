@@ -133,6 +133,10 @@ export const projectSchema = z.object({
   liveUrl: projectUrlLike.optional().or(z.literal('')),
   repoUrl: urlLike.optional().or(z.literal('')),
   coverImagePath: optionalText(400).optional(),
+  beforeImagePath: optionalText(400).optional(),
+  problem: optionalText(2000).optional(),
+  whatChanged: optionalText(2000).optional(),
+  result: optionalText(1000).optional(),
   galleryPaths: z.array(z.string().trim().max(400)).max(12).default([]),
   /** Real booleans — the action coerces checkbox/`FormData` values first. */
   featured: z.boolean().default(false),

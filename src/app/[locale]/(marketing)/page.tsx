@@ -15,6 +15,7 @@ import { UnderTheHood } from '@/components/site/under-the-hood'
 import { CtaBand } from '@/components/site/cta-band'
 import { VantraButton } from '@/components/ui/vantra-button'
 import { getFeaturedProjects } from '@/lib/supabase/queries'
+import { getSiteShowcase } from '@/lib/showcase/read'
 import { mergeWithShowcaseProjects, toProjectCard } from '@/lib/portfolio'
 import { buildPageMetadata } from '@/lib/seo'
 
@@ -34,7 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations('Home')
   const tCommon = await getTranslations('Common')
 
-  const featured = await getFeaturedProjects(8)
+  const [featured, showcase] = await Promise.all([getFeaturedProjects(8), getSiteShowcase()])
 
   // Present all flagship & featured projects in the interactive 3D Tumble Deck
   const projects = mergeWithShowcaseProjects(featured.map(toProjectCard))
@@ -87,7 +88,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* 4. Before & After Redesigns */}
-      <BeforeAfterSlider />
+      <BeforeAfterSlider
+        beforeSrc={showcase.redesignBeforeUrl}
+        afterSrc={showcase.redesignAfterUrl}
+        caption={showcase.redesignCaption ?? undefined}
+      />
 
       {/* 5. Verified Studio Commitments */}
       <SocialProofStrip />
@@ -130,7 +135,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* 10. Honest About Section */}
-      <AboutStudio />
+      <AboutStudio studioPhotoUrl={showcase.studioPhotoUrl} />
 
       {/* 11. FAQ (all answers expanded by default) */}
       <Faq className="padding-section border-t border-border" />

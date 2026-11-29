@@ -9,6 +9,7 @@ import { CaseStudyLayout } from '@/components/site/case-study-layout'
 import { PortfolioGrid } from '@/components/site/portfolio-grid'
 import { VantraButton } from '@/components/ui/vantra-button'
 import { getProjectBySlug, getPublishedProjects } from '@/lib/supabase/queries'
+import { publicMediaUrl } from '@/lib/supabase/env'
 import {
   CASE_STUDY_DETAILS,
   mergeWithShowcaseProjects,
@@ -29,12 +30,20 @@ export function generateStaticParams() {
 async function resolveProject(slug: string): Promise<{
   card: ProjectCard
   description: string | null
+  beforeImageUrl: string | null
+  problem: string | null
+  whatChanged: string | null
+  result: string | null
 } | null> {
   const dbRow = await getProjectBySlug(slug)
   if (dbRow) {
     return {
       card: toProjectCard(dbRow),
       description: dbRow.description,
+      beforeImageUrl: publicMediaUrl(dbRow.before_image_path ?? null),
+      problem: dbRow.problem ?? null,
+      whatChanged: dbRow.what_changed ?? null,
+      result: dbRow.result ?? null,
     }
   }
 
@@ -44,6 +53,10 @@ async function resolveProject(slug: string): Promise<{
   return {
     card: placeholder,
     description: placeholder.summary,
+    beforeImageUrl: null,
+    problem: null,
+    whatChanged: null,
+    result: null,
   }
 }
 
@@ -95,7 +108,7 @@ export default async function CaseStudyDetailPage({
   const resolved = await resolveProject(slug)
   if (!resolved) notFound()
 
-  const { card: project } = resolved
+  const { card: project, beforeImageUrl, problem, whatChanged, result } = resolved
   const caseDetails = CASE_STUDY_DETAILS[project.slug]
   const t = await getTranslations('Portfolio')
 
@@ -269,16 +282,22 @@ export default async function CaseStudyDetailPage({
             <div className="mt-10">
               <CaseStudyLayout
                 problem={
+                  problem ??
                   caseDetails?.challenge ??
                   'The business needed a faster, clearer website that works smoothly on phones and makes it easy for customers to get in touch.'
                 }
                 whatChanged={
+                  whatChanged ??
                   caseDetails?.solution ??
                   'We redesigned the layout from scratch, simplified the navigation, and built a fast, mobile-first site the owner can update easily.'
                 }
-                beforeImage={null}
+                beforeImage={
+                  beforeImageUrl
+                    ? { src: beforeImageUrl, alt: `${project.title} before redesign` }
+                    : null
+                }
                 afterImage={{ src: galleryImages[0], alt: `${project.title} after redesign` }}
-                result={null}
+                result={result}
               />
             </div>
 

@@ -35,6 +35,10 @@ export interface Project {
   live_url: string | null
   repo_url: string | null
   cover_image_path: string | null
+  before_image_path?: string | null
+  problem?: string | null
+  what_changed?: string | null
+  result?: string | null
   gallery_paths: string[]
   featured: boolean
   published: boolean
