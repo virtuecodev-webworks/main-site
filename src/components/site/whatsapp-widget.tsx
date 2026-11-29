@@ -21,10 +21,11 @@ export function WhatsAppWidget() {
 
   if (!WHATSAPP_DIGITS) return null
 
-  const href = `https://wa.me/${WHATSAPP_DIGITS}`
+  const prefill = "Hi, I'd like a quote for a website."
+  const href = `https://wa.me/${WHATSAPP_DIGITS}?text=${encodeURIComponent(prefill)}`
 
   return (
-    <div className="fixed end-5 bottom-5 z-[60] flex flex-col items-end gap-3">
+    <div className="fixed end-5 bottom-5 z-40 flex flex-col items-end gap-3">
       <AnimatePresence>
         {open ? (
           <motion.div

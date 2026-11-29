@@ -90,23 +90,23 @@
   },
   "Home": {
     "hero": {
-      "title": "Websites designed to grow your business.",
-      "subtitle": "Fast websites, online stores, and web apps. Fixed pricing, guaranteed deadlines, and direct senior access.",
-      "primaryCta": "Start Your Project",
-      "secondaryCta": "View Live Work",
+      "title": "Websites built to bring you more customers.",
+      "subtitle": "A small two-person web studio. You deal directly with the person building your site.",
+      "primaryCta": "Get a quote",
+      "secondaryCta": "See demo sites",
       "imageAlt": "Two designers reviewing a website layout together on a laptop.",
       "available": "Taking on new projects",
       "servicesLabel": "Services",
       "strip": {
         "fixed": "Fixed Prices",
-        "deadlines": "Guaranteed Deadlines",
-        "fluff": "Zero Fluff",
-        "senior": "Direct Senior Access"
+        "deadlines": "Clear Deadlines",
+        "fluff": "Zero Jargon",
+        "senior": "Direct Access"
       },
       "badges": {
-        "rating": "Direct Senior Team",
-        "ownership": "100% Code Ownership",
-        "portal": "Direct Client Portal"
+        "rating": "Two-Person Studio",
+        "ownership": "100% Ownership",
+        "portal": "Client Portal"
       },
       "statusLabel": "Current availability",
       "statusValue": "Open for new projects"
@@ -124,10 +124,10 @@
       "cta": "See all services"
     },
     "work": {
-      "eyebrow": "Our work",
-      "title": "Some of the websites we've built.",
-      "subtitle": "A mix of custom builds, WordPress sites, Wix launches and online stores.",
-      "cta": "Browse the full portfolio"
+      "eyebrow": "Concept work",
+      "title": "Concept builds and demo projects.",
+      "subtitle": "Interactive demos showing the layouts, speed, and booking flows we can build for your business.",
+      "cta": "Browse all demos"
     },
     "journey": {
       "eyebrow": "How we work",
@@ -189,107 +189,107 @@
   "Services": {
     "title": "Services",
     "metaTitle": "Website Design, Website Redesign & Online Stores",
-    "metaDescription": "Professional website design, complete website redesigns, and online stores built for real business growth. Always agreed fixed pricing before work starts.",
+    "metaDescription": "Websites and online stores built to bring you more calls, bookings, and sales. Fixed pricing agreed before work starts.",
     "eyebrow": "Services",
-    "subtitle": "Whether you need a bespoke platform or a simple brochure site, the same standard applies: fast, clear and easy to run.",
+    "subtitle": "Whether you need a fresh website, a redesign, or an online shop, you get a site that loads fast on phones and is easy to update yourself.",
     "deliverables": "What you get",
     "startingAt": "Starting at",
     "items": {
       "custom": {
-        "title": "Custom Websites",
-        "summary": "Bespoke websites and web apps built for speed, security, and scale.",
-        "description": "Custom-engineered from scratch - fast on every device, easy to run, and built to grow with your business.",
+        "title": "Custom Business Websites",
+        "summary": "Fast websites built to turn visitors into phone calls and bookings.",
+        "description": "Designed around your customers - loads fast on phones, simple to navigate, and built so you can update your own text and photos.",
         "features": [
-          "Bespoke design, never a template",
-          "Core Web Vitals & mobile speed optimization",
-          "Dashboards, portals & integrations",
-          "100% source code ownership"
+          "Designed for your business, never a generic template",
+          "Loads fast on phones and weak mobile connections",
+          "Booking forms, contact buttons & WhatsApp links",
+          "You own your website, domain, and files 100%"
         ],
         "imageAlt": "A designer and a developer reviewing a custom website layout on screen."
       },
       "wordpress": {
         "title": "WordPress Websites",
-        "summary": "Fast, block-based WordPress sites your team can edit in minutes.",
-        "description": "Custom Gutenberg block themes that make publishing simple while keeping pages fast and secure.",
+        "summary": "Clean WordPress sites you can edit yourself in minutes.",
+        "description": "Simple, reliable WordPress sites without bloated plugins, so you can update menus, prices, and photos whenever you want.",
         "features": [
-          "Reusable custom content blocks",
-          "Zero bloated third-party plugins",
-          "Built-in SEO & speed optimization",
-          "Full content migration & training"
+          "Easy page editor anyone on your staff can use",
+          "No slow, cluttered third-party plugins",
+          "Set up to show up on Google",
+          "Full handover & walkthrough included"
         ],
         "imageAlt": "Two people editing pages together in a content management system."
       },
       "wix": {
         "title": "Wix Websites",
-        "summary": "Hand-crafted Wix Studio sites launched in days, not months.",
-        "description": "Custom Wix Studio and Velo builds that look bespoke and stay effortless for your team to update.",
+        "summary": "Polished Wix sites launched quickly so you can get online fast.",
+        "description": "Custom-designed Wix websites that look professional on phones and stay effortless for you to update yourself.",
         "features": [
-          "Fluid mobile & desktop layouts",
-          "Custom Velo booking & logic",
-          "Google SEO & analytics ready",
-          "Rapid 2-week launch window"
+          "Looks sharp on mobile and desktop",
+          "Online booking & inquiry forms built in",
+          "Google search basics & analytics ready",
+          "Launched in days, not months"
         ],
         "imageAlt": "A laptop on a desk showing a newly launched website."
       },
       "ecommerce": {
         "title": "Online Stores & Payments",
-        "summary": "High-converting stores with fast checkout and global payments.",
-        "description": "Storefronts, subscriptions, and milestone checkouts wired with verified multi-currency payments.",
+        "summary": "Online shops that make it easy for customers to browse and pay.",
+        "description": "Mobile-friendly storefronts with card and bank-transfer checkout, order notifications, and automatic customer receipts.",
         "features": [
-          "Multi-currency global checkout",
-          "Inventory, orders & automated emails",
-          "Verified Stripe & Flutterwave webhooks",
-          "Mobile-first shopping flow"
+          "Accept cards and local currencies easily",
+          "Order tracking & automatic email receipts",
+          "Simple product & stock updates",
+          "Smooth mobile shopping experience"
         ],
         "imageAlt": "An online storefront open on a desktop screen beside a card terminal."
       }
     },
     "cards": {
       "custom": {
-        "title": "Custom Websites",
-        "summary": "Bespoke websites and web apps built for speed, security, and scale.",
-        "description": "Custom-engineered from scratch - fast on every device, easy to run, and built to grow with your business.",
+        "title": "Custom Business Websites",
+        "summary": "Fast websites built to turn visitors into phone calls and bookings.",
+        "description": "Designed around your customers - loads fast on phones, simple to navigate, and built so you can update your own text and photos.",
         "features": [
-          "Bespoke design, never a template",
-          "Core Web Vitals & mobile speed optimization",
-          "Dashboards, portals & integrations",
-          "100% source code ownership"
+          "Designed for your business, never a generic template",
+          "Loads fast on phones and weak mobile connections",
+          "Booking forms, contact buttons & WhatsApp links",
+          "You own your website, domain, and files 100%"
         ],
         "imageAlt": "A designer and a developer reviewing a custom website layout on screen."
       },
       "wordpress": {
         "title": "WordPress Websites",
-        "summary": "Fast, block-based WordPress sites your team can edit in minutes.",
-        "description": "Custom Gutenberg block themes that make publishing simple while keeping pages fast and secure.",
+        "summary": "Clean WordPress sites you can edit yourself in minutes.",
+        "description": "Simple, reliable WordPress sites without bloated plugins, so you can update menus, prices, and photos whenever you want.",
         "features": [
-          "Reusable custom content blocks",
-          "Zero bloated third-party plugins",
-          "Built-in SEO & speed optimization",
-          "Full content migration & training"
+          "Easy page editor anyone on your staff can use",
+          "No slow, cluttered third-party plugins",
+          "Set up to show up on Google",
+          "Full handover & walkthrough included"
         ],
         "imageAlt": "Two people editing pages together in a content management system."
       },
       "wix": {
         "title": "Wix Websites",
-        "summary": "Hand-crafted Wix Studio sites launched in days, not months.",
-        "description": "Custom Wix Studio and Velo builds that look bespoke and stay effortless for your team to update.",
+        "summary": "Polished Wix sites launched quickly so you can get online fast.",
+        "description": "Custom-designed Wix websites that look professional on phones and stay effortless for you to update yourself.",
         "features": [
-          "Fluid mobile & desktop layouts",
-          "Custom Velo booking & logic",
-          "Google SEO & analytics ready",
-          "Rapid 2-week launch window"
+          "Looks sharp on mobile and desktop",
+          "Online booking & inquiry forms built in",
+          "Google search basics & analytics ready",
+          "Launched in days, not months"
         ],
         "imageAlt": "A laptop on a desk showing a newly launched website."
       },
       "ecommerce": {
         "title": "Online Stores & Payments",
-        "summary": "High-converting stores with fast checkout and global payments.",
-        "description": "Storefronts, subscriptions, and milestone checkouts wired with verified multi-currency payments.",
+        "summary": "Online shops that make it easy for customers to browse and pay.",
+        "description": "Mobile-friendly storefronts with card and bank-transfer checkout, order notifications, and automatic customer receipts.",
         "features": [
-          "Multi-currency global checkout",
-          "Inventory, orders & automated emails",
-          "Verified Stripe & Flutterwave webhooks",
-          "Mobile-first shopping flow"
+          "Accept cards and local currencies easily",
+          "Order tracking & automatic email receipts",
+          "Simple product & stock updates",
+          "Smooth mobile shopping experience"
         ],
         "imageAlt": "An online storefront open on a desktop screen beside a card terminal."
       }
@@ -480,7 +480,7 @@
     "bookingTitle": "Book a 30-minute intro call"
   },
   "Footer": {
-    "blurb": "A dedicated team building fast, clear websites that help businesses grow worldwide.",
+    "blurb": "A small studio building fast, clear websites for growing businesses.",
     "worldwide": "Working with clients worldwide",
     "explore": "Explore",
     "services": "Services",
@@ -842,21 +842,21 @@
     "timezone": "Available anytime across all timezones."
   },
   "About": {
-    "metaTitle": "About the Studio · Senior Web Engineering & Craftsmanship",
-    "metaDescription": "Learn about Virtue & Co. Webworks - a global web engineering studio dedicated to building lightning-fast digital experiences, clean codebases, and fixed-price client partnerships.",
+    "metaTitle": "About Us · Two-Person Web Studio",
+    "metaDescription": "Virtue & Co. Webworks is a two-person studio based in Lagos building fast, clear websites for small businesses with fixed pricing.",
     "eyebrow": "About us",
-    "title": "A focused team for serious websites.",
-    "intro": "We are a dedicated team and we keep it that way on purpose. The person who plans your project is the senior builder who creates your site, so nothing gets lost in translation.",
+    "title": "A small studio built for direct work.",
+    "intro": "Virtue & Co. Webworks is a two-person studio based in Lagos. One of us designs and builds your site, the other looks after getting your project started and keeping you updated.",
     "story": {
-      "title": "Why we started",
-      "body": "We kept meeting businesses that had paid for a website and ended up with a problem: slow, fragile, impossible to update and locked behind an agency. We started Virtue & Co. Webworks to do the opposite - websites that are properly built, well documented and genuinely fast, that you can run yourself. We're new, and we'd rather say that plainly than pretend to be a big firm."
+      "title": "Why we keep it small",
+      "body": "We kept meeting business owners who paid for a website and ended up with a slow site they couldn't update themselves. We started Virtue & Co. Webworks to do the opposite — clear, fast websites that bring in customers and belong to you completely."
     },
     "principles": {
       "title": "How we work",
       "items": {
         "senior": {
-          "title": "You deal with the maker",
-          "body": "No account managers and no juniors learning on your money. You talk to the people building your site."
+          "title": "Direct access",
+          "body": "No middlemen, no handoffs. You talk directly with the people onboarding and building your site."
         },
         "fast": {
           "title": "Speed is part of the design",
@@ -888,7 +888,7 @@
       "button": "Get a price"
     },
     "bandAlt": "Members of the studio working together around a table covered in laptops.",
-    "bandCaption": "A small, senior team - you work directly with the people who build your site."
+    "bandCaption": "A two-person studio — you work directly with the people building and onboarding your site."
   },
   "Blog": {
     "metaTitle": "Insights and Notes",

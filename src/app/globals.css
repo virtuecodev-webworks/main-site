@@ -736,6 +736,12 @@
   }
 }
 
+/* Ensure gold metadata labels meet WCAG AA (4.5:1) on light cream/white surfaces */
+:root:not(.dark) .label-mono.text-primary,
+:root:not(.dark) .label-mono-xs.text-primary {
+  color: #855e06;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

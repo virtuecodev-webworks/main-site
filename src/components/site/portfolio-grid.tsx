@@ -184,7 +184,7 @@ export function PortfolioGrid({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <span className="mb-1 inline-flex items-center rounded-full border border-primary/40 bg-primary/15 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-primary uppercase">
-                        {project.kind === 'concept' ? 'Interactive Demo' : 'Client Project'}
+                        {project.kind === 'concept' ? 'Concept build' : 'Live client site'}
                       </span>
                       <Heading className="work_client truncate font-display text-base font-semibold tracking-[-0.02em] text-[#f5f4f0] sm:text-lg">
                         {project.title}

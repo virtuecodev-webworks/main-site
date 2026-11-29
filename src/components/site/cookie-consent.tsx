@@ -30,8 +30,20 @@ export function CookieConsent() {
 
     if (stored) return
 
-    const id = window.setTimeout(() => setVisible(true), 1200)
-    return () => window.clearTimeout(id)
+    const onScroll = () => {
+      if (window.scrollY > 100) {
+        setVisible(true)
+        window.removeEventListener('scroll', onScroll)
+      }
+    }
+
+    if (window.scrollY > 100) {
+      setVisible(true)
+      return
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   function decide(value: 'all' | 'essential') {
@@ -53,7 +65,7 @@ export function CookieConsent() {
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           role="region"
           aria-label={t('title')}
-          className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-md rounded-xl border border-border bg-card/95 p-3 shadow-elevation-3 backdrop-blur-md sm:inset-x-auto sm:start-5 sm:bottom-5 sm:rounded-2xl sm:p-4"
+          className="fixed inset-x-3 bottom-3 z-40 mx-auto max-w-sm rounded-xl border border-border bg-card/95 p-2.5 shadow-elevation-3 backdrop-blur-md sm:inset-x-auto sm:start-5 sm:bottom-5 sm:rounded-2xl sm:p-3.5"
         >
           <div className="flex flex-col gap-2.5 sm:gap-3">
             <div className="flex items-start gap-2.5">

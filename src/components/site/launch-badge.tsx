@@ -70,7 +70,7 @@ export function LaunchBadge({
           alt={BADGE_ALT}
           width={255}
           height={55}
-          loading="lazy"
+          decoding="async"
           className="block h-[46px] w-auto max-w-[255px] rounded-lg transition-transform duration-300 group-hover:scale-[1.02] dark:hidden sm:h-[50px] md:h-[55px]"
         />
         <img
@@ -78,7 +78,7 @@ export function LaunchBadge({
           alt={BADGE_ALT}
           width={255}
           height={55}
-          loading="lazy"
+          decoding="async"
           className="hidden h-[46px] w-auto max-w-[255px] rounded-lg transition-transform duration-300 group-hover:scale-[1.02] dark:block sm:h-[50px] md:h-[55px]"
         />
       </>

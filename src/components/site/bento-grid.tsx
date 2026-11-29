@@ -192,7 +192,7 @@ export function BentoGrid() {
               Your Private Client Portal — Track Progress In Real Time
             </h3>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Never wonder what your developers are doing. Every project comes with a private dashboard where you can review live preview builds, approve milestone stages, and chat directly with your senior engineers.
+              Never wonder what stage your project is at. Every project comes with a private dashboard where you can review live preview builds, approve milestones, and message us directly.
             </p>
           </div>
 

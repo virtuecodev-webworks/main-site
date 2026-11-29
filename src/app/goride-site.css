@@ -517,9 +517,12 @@ html.dark .gr-nav[data-scrolled='true'] .gr-nav-bar {
     position: absolute;
     inset: 0;
     z-index: -1;
+    opacity: 0;
     background-color: var(--gr-accent);
     clip-path: inset(6px 6px 6px calc(100% - 46px) round 10px);
-    transition: clip-path 0.55s var(--gr-ease);
+    transition:
+      clip-path 0.55s var(--gr-ease),
+      opacity 0.2s var(--gr-ease);
   }
 
   html[dir='rtl'] .gr-cta-fill {
@@ -528,6 +531,7 @@ html.dark .gr-nav[data-scrolled='true'] .gr-nav-bar {
 
   .gr-cta:hover .gr-cta-fill,
   html[dir='rtl'] .gr-cta:hover .gr-cta-fill {
+    opacity: 1;
     clip-path: inset(0 0 0 0 round 14px);
   }
 
@@ -537,6 +541,8 @@ html.dark .gr-nav[data-scrolled='true'] .gr-nav-bar {
     height: 38px;
     flex-shrink: 0;
     place-items: center;
+    border-radius: 10px;
+    background-color: var(--gr-accent);
     color: #14161B;
   }
 

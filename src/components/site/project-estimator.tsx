@@ -36,29 +36,29 @@ function convertFromUsd(usd: number, currency: CurrencyCode): number {
 const PROJECT_TYPES: ProjectType[] = [
   {
     id: 'landing',
-    title: 'High-Impact Landing Page',
-    desc: 'Bespoke responsive layout, 90+ Core Web Vitals optimization target, interactive UI & lead capture.',
+    title: 'Landing Page',
+    desc: 'Fast, mobile-friendly single page built to get more calls, bookings, or WhatsApp inquiries.',
     baseUsd: 150,
     timeline: '5–8 business days',
   },
   {
     id: 'corporate',
-    title: 'Multi-Page Brand Experience',
-    desc: 'Complete studio presence (5–10 pages), service breakdowns, portfolio showcase & team pages.',
+    title: 'Business Website',
+    desc: 'Complete 5–10 page website with your services, gallery, booking form, and easy editing.',
     baseUsd: 450,
     timeline: '2–3 weeks',
   },
   {
     id: 'ecommerce',
-    title: 'E-Commerce / Payment Hub',
-    desc: 'Product catalog, Stripe/card checkout, webhook order ledger & inventory management.',
+    title: 'Online Store',
+    desc: 'Product catalog, card & transfer checkout, order alerts, and automatic customer receipts.',
     baseUsd: 650,
     timeline: '3–4 weeks',
   },
   {
     id: 'custom-app',
-    title: 'Full-Stack Next.js Web App',
-    desc: 'Authentication, Supabase Postgres RLS, client portal dashboard, APIs, and custom workflows.',
+    title: 'Full Web App',
+    desc: 'Customer login accounts, private portal, online payments, and custom business workflows.',
     baseUsd: 950,
     timeline: '4–6 weeks',
   },
@@ -72,11 +72,11 @@ interface Addon {
 }
 
 const ADDONS: Addon[] = [
-  { id: 'cms', name: 'Self-Serve CMS & Blog', usd: 100, desc: 'Manage articles, case studies & updates easily.' },
-  { id: 'i18n', name: 'Multi-Language (i18n + RTL)', usd: 120, desc: '5 languages including Arabic RTL support.' },
-  { id: 'payments', name: 'Payment Gateway Integration', usd: 100, desc: 'Stripe & card global checkout integration.' },
-  { id: 'motion', name: 'Custom Motion & Micro-Interactions', usd: 150, desc: 'Smooth GSAP & Framer Motion interactive reveals.' },
-  { id: 'auth', name: 'Client Portal & Authentication', usd: 200, desc: 'Dedicated client area with order progression.' },
+  { id: 'cms', name: 'Easy Content & Blog Editor', usd: 100, desc: 'Update prices, articles & photos yourself.' },
+  { id: 'i18n', name: 'Multi-Language Support', usd: 120, desc: 'Reach customers in up to 5 languages.' },
+  { id: 'payments', name: 'Online Card & Transfer Payments', usd: 100, desc: 'Accept local and international payments.' },
+  { id: 'motion', name: 'Smooth Page Animations', usd: 150, desc: 'Clean, subtle transitions as visitors scroll.' },
+  { id: 'auth', name: 'Customer Login & Portal', usd: 200, desc: 'Private client area to track bookings or orders.' },
 ]
 
 export function ProjectEstimator() {
@@ -324,7 +324,7 @@ export function ProjectEstimator() {
                   <span className="text-xs text-muted-foreground">indicative quote</span>
                 </div>
                 <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                  Includes 90+ Core Web Vitals optimization target, responsive UI, and 100% IP handover.
+                  Includes fast mobile loading, clean responsive design, and 100% ownership of your site.
                 </p>
               </div>
             </div>

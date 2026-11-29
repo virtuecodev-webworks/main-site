@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { CtaBand } from '@/components/site/cta-band'
+import { CaseStudyLayout } from '@/components/site/case-study-layout'
 import { PortfolioGrid } from '@/components/site/portfolio-grid'
 import { VantraButton } from '@/components/ui/vantra-button'
 import { getProjectBySlug, getPublishedProjects } from '@/lib/supabase/queries'
@@ -264,6 +265,23 @@ export default async function CaseStudyDetailPage({
               </div>
             </div>
 
+            {/* Reusable Problem / Before / After / What Changed / Result Breakdown */}
+            <div className="mt-10">
+              <CaseStudyLayout
+                problem={
+                  caseDetails?.challenge ??
+                  'The business needed a faster, clearer website that works smoothly on phones and makes it easy for customers to get in touch.'
+                }
+                whatChanged={
+                  caseDetails?.solution ??
+                  'We redesigned the layout from scratch, simplified the navigation, and built a fast, mobile-first site the owner can update easily.'
+                }
+                beforeImage={null}
+                afterImage={{ src: galleryImages[0], alt: `${project.title} after redesign` }}
+                result={null}
+              />
+            </div>
+
             {/* Case Gallery: Asymmetric 3-Frame Grid */}
             <div className="case-gallery mt-12 sm:mt-16 space-y-4">
               {/* Frame 1: Ultrawide Full-Width Editorial Visual */}
@@ -309,7 +327,7 @@ export default async function CaseStudyDetailPage({
         <div className="case-outcome_media relative m-2 flex min-h-[380px] sm:min-h-[460px] items-center justify-center overflow-hidden rounded-[20px] bg-[#0a0a0a] text-[#f5f4f0]">
           <Image
             src={galleryImages[0]}
-            alt=""
+            alt={`${project.title} showcase backdrop`}
             fill
             className="image-cover object-cover opacity-35"
           />

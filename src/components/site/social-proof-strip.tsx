@@ -2,49 +2,48 @@
 
 import * as React from 'react'
 import { CheckCircle2, Clock, Code2, Globe2, ShieldCheck, Users } from 'lucide-react'
-import { LaunchBadge } from '@/components/site/launch-badge'
 
 const STUDIO_STANDARDS = [
   {
     icon: Users,
-    value: '1 : 1',
-    label: 'Direct Senior Engineers',
-    caption: 'No account managers or outsourced handoffs',
+    value: '2 People',
+    label: 'Direct Access',
+    caption: 'Direct access. No middlemen, no handoffs.',
   },
   {
     icon: ShieldCheck,
     value: '100%',
-    label: 'Source Code Ownership',
-    caption: 'Domain, codebase, and accounts belong to you',
+    label: 'Full Ownership',
+    caption: 'Domain, website files, and accounts belong to you',
   },
   {
     icon: Code2,
-    value: '90+ CWV',
-    label: 'Core Web Vitals Target',
-    caption: 'Clean TypeScript & semantic HTML',
+    value: 'Mobile-First',
+    label: 'Fast on Phones',
+    caption: 'Built to load fast on everyday mobile data',
   },
   {
     icon: Globe2,
-    value: '5 Locales',
-    label: 'Multilingual & Multi-Currency',
-    caption: 'Settles in USD, GBP, EUR & NGN',
+    value: '4 Currencies',
+    label: 'Global Payments',
+    caption: 'Pay in USD, GBP, EUR, or NGN',
   },
 ]
 
 const DELIVERY_CONDITIONS = [
   {
     title: 'Fixed-Scope Pricing',
-    body: 'Every project begins with a written scope and fixed price before work starts. Additions outside the agreed brief are quoted separately and only proceed with your approval.',
+    body: 'Every project begins with a written plan and fixed price before work starts. Extras outside the agreed plan are quoted first and only start with your approval.',
     tag: 'Written quote upfront',
   },
   {
-    title: 'Performance & Accessibility Targets',
-    body: 'We engineer every custom page for 90+ Lighthouse Performance and Accessibility scores on delivered markup, excluding unoptimized third-party scripts or embeds added post-handover.',
-    tag: 'Measured before launch',
+    title: 'Built for Speed & Clarity',
+    body: 'We build every page to load fast on phones and be easy for any customer to read and contact you.',
+    tag: 'Tested before launch',
   },
   {
     title: 'Timeline & 30-Day Support',
-    body: 'Delivery timelines start once scope, deposit, and required brand content are received. Every launch includes 30 days of free bug-fix support for delivered work.',
+    body: 'Delivery timelines start once scope, deposit, and your business details are received. Every launch includes 30 days of free bug-fix support.',
     tag: '30-day warranty',
   },
 ]
@@ -56,20 +55,20 @@ export function SocialProofStrip() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span className="label-mono text-primary">
-              ( &nbsp;&nbsp;&nbsp;Studio Commitments &amp; Standards&nbsp;&nbsp;&nbsp; )
+              ( &nbsp;&nbsp;&nbsp;How We Work With You&nbsp;&nbsp;&nbsp; )
             </span>
             <h2 className="heading-style-h2 mt-2">
-              Clear terms, measurable targets, and direct engineering.
+              Clear pricing, direct access, and a site you own.
             </h2>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 self-start md:self-auto">
             <CheckCircle2 className="size-3.5" aria-hidden="true" />
-            <span>Fixed-price delivery · Direct senior team</span>
+            <span>Fixed-price delivery · Direct access</span>
           </div>
         </div>
 
         {/* 4 Studio Standards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
           {STUDIO_STANDARDS.map((item) => {
             const Icon = item.icon
             return (
@@ -93,11 +92,6 @@ export function SocialProofStrip() {
               </div>
             )
           })}
-        </div>
-
-        {/* Official Public Launch Record & Verification Banner */}
-        <div className="mb-8">
-          <LaunchBadge theme="auto" variant="card" showLiveBeacon />
         </div>
 
         {/* 3 Transparent Delivery Conditions */}

@@ -96,7 +96,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ( &nbsp;&nbsp;&nbsp;{t('eyebrow')}&nbsp;&nbsp;&nbsp; )
           </span>
           <span className="label-mono hidden text-[#f5f4f0]/65 sm:inline">
-            ( &nbsp;&nbsp;&nbsp;Direct Senior Team · Fixed Pricing&nbsp;&nbsp;&nbsp; )
+            ( &nbsp;&nbsp;&nbsp;Two-Person Studio · Fixed Pricing&nbsp;&nbsp;&nbsp; )
           </span>
         </div>
 

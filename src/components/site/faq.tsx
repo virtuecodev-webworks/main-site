@@ -17,7 +17,16 @@ const FAQ_EASE = [0.645, 0.045, 0.355, 1] as const
 
 export function Faq({ className, withHeading = true }: FaqProps) {
   const t = useTranslations('Faq')
-  const [open, setOpen] = React.useState<string | null>(FAQ_KEYS[0])
+  const [openKeys, setOpenKeys] = React.useState<Set<string>>(() => new Set(FAQ_KEYS))
+
+  const toggleKey = (key: string) => {
+    setOpenKeys((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
+  }
 
   return (
     <section id="faq" className={cn('section_faq padding-global', className)}>
@@ -37,7 +46,7 @@ export function Faq({ className, withHeading = true }: FaqProps) {
                 {t('title')}
               </h2>
               <p className="mt-5 max-w-[38ch] text-[15px] leading-relaxed text-muted-foreground">
-                Have a custom technical architecture or multi-phase replatform in mind? Speak directly with the engineers who will build it.
+                Have a specific question about your business website or redesign? Message us directly and you&apos;ll hear back from our two-person studio.
               </p>
               <div className="mt-7">
                 <VantraButton href="/contact" variant="dark">
@@ -49,7 +58,7 @@ export function Faq({ className, withHeading = true }: FaqProps) {
 
           <ul className="faq_list border-t border-border">
             {FAQ_KEYS.map((key, idx) => {
-              const isOpen = open === key
+              const isOpen = openKeys.has(key)
               const panelId = `faq-panel-${key}`
               const buttonId = `faq-button-${key}`
 
@@ -61,7 +70,7 @@ export function Faq({ className, withHeading = true }: FaqProps) {
                       id={buttonId}
                       aria-expanded={isOpen}
                       aria-controls={panelId}
-                      onClick={() => setOpen(isOpen ? null : key)}
+                      onClick={() => toggleKey(key)}
                       className="faq_question group flex w-full items-center justify-between gap-6 py-7 text-start transition-colors sm:py-8"
                     >
                       <span className="flex items-baseline gap-4">

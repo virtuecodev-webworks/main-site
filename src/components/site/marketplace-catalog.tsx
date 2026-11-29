@@ -20,10 +20,10 @@ import { cn, formatMoney } from '@/lib/utils'
 import { PackageIntakeModal } from './package-intake-modal'
 
 const SERVICE_TABS: { label: string; value: ProjectCategory }[] = [
-  { label: 'Custom Web Apps', value: 'custom' },
+  { label: 'Custom Websites', value: 'custom' },
   { label: 'Online Stores', value: 'ecommerce' },
-  { label: 'WordPress CMS', value: 'wordpress' },
-  { label: 'Wix Studio', value: 'wix' },
+  { label: 'WordPress', value: 'wordpress' },
+  { label: 'Wix', value: 'wix' },
 ]
 
 const TIER_ORDER: PackageTier[] = ['starter', 'business', 'enterprise']
@@ -202,8 +202,8 @@ export function MarketplaceCatalog() {
             customVariants={revealVariants}
             className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base"
           >
-            Transparent fixed-price builds engineered by senior developers. Choose your stack and
-            payment preference, priced live in {currency}.
+            Clear fixed prices with no hidden fees. Choose the package that fits your business,
+            priced live in {currency}.
           </TimelineContent>
         </div>
 
@@ -261,8 +261,8 @@ export function MarketplaceCatalog() {
           </div>
         </TimelineContent>
 
-        {/* 3-Column Pricing Cards */}
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 md:grid-cols-3">
+        {/* 3-Column Pricing Cards: 1 col below 900px, 3 cols at 900px+ */}
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 min-[900px]:grid-cols-3">
           {TIER_ORDER.map((tier, index) => {
             const pkg = activeService.packages[tier]
             const basePrice = packageBasePrice(pkg, currency)
@@ -278,7 +278,7 @@ export function MarketplaceCatalog() {
                 animationNum={4 + index}
                 timelineRef={pricingRef}
                 customVariants={revealVariants}
-                className="flex"
+                className="flex min-w-0"
               >
                 <Card
                   className={cn(
@@ -310,7 +310,7 @@ export function MarketplaceCatalog() {
                           value={effectivePrice}
                           currency={currency}
                           locale={locale}
-                          className="font-display text-4xl font-semibold tracking-tight text-foreground"
+                          className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
                         />
                         <span className="text-sm text-muted-foreground">
                           /{isUpfront ? 'upfront' : 'fixed build'}

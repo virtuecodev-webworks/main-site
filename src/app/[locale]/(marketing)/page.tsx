@@ -5,9 +5,13 @@ import { QuoteMarquee } from '@/components/site/quote-marquee'
 import { ServiceShowcase } from '@/components/site/service-showcase'
 import { MarketplaceCatalog } from '@/components/site/marketplace-catalog'
 import { PortfolioDeckShowcase } from '@/components/site/portfolio-deck-showcase'
+import { BeforeAfterSlider } from '@/components/site/before-after-slider'
 import { SocialProofStrip } from '@/components/site/social-proof-strip'
+import { HowItWorks } from '@/components/site/how-it-works'
 import { ProjectEstimator } from '@/components/site/project-estimator'
+import { AboutStudio } from '@/components/site/about-studio'
 import { Faq } from '@/components/site/faq'
+import { UnderTheHood } from '@/components/site/under-the-hood'
 import { CtaBand } from '@/components/site/cta-band'
 import { VantraButton } from '@/components/ui/vantra-button'
 import { getFeaturedProjects } from '@/lib/supabase/queries'
@@ -69,21 +73,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-border bg-card p-6 sm:p-8">
             <div className="flex flex-col gap-1 text-center sm:text-left">
               <h3 className="font-display text-lg font-bold text-foreground">
-                Looking for more production builds?
+                Explore all concept builds and demos
               </h3>
               <p className="text-sm text-muted-foreground">
-                Explore our full catalog of web applications, luxury stores, and digital platforms.
+                Browse our interactive demo projects across business websites, online stores, and booking sites.
               </p>
             </div>
-            <VantraButton href="/portfolio" variant="dark" hoverLabel="6+ live builds" className="shrink-0">
-              Explore All Projects
+            <VantraButton href="/portfolio" variant="dark" hoverLabel="Concept builds" className="shrink-0">
+              Explore All Demos
             </VantraButton>
           </div>
         </div>
       </section>
 
-      {/* 4. Verified Client Outcomes & Social Proof */}
+      {/* 4. Before & After Redesigns */}
+      <BeforeAfterSlider />
+
+      {/* 5. Verified Studio Commitments */}
       <SocialProofStrip />
+
+      {/* 6. How It Works */}
+      <HowItWorks />
 
       {/* 7. Services Showcase */}
       <section id="services" className="section_services padding-global padding-section">
@@ -119,10 +129,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* 6. FAQ */}
-      <Faq className="padding-section" />
+      {/* 10. Honest About Section */}
+      <AboutStudio />
 
-      {/* 7. Pre-Footer Full-Screen CTA */}
+      {/* 11. FAQ (all answers expanded by default) */}
+      <Faq className="padding-section border-t border-border" />
+
+      {/* 12. Under the hood (for technical visitors) */}
+      <UnderTheHood />
+
+      {/* 13. Pre-Footer Full-Screen CTA */}
       <CtaBand className="mt-8" />
     </>
   )

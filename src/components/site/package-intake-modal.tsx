@@ -436,7 +436,7 @@ export function PackageIntakeModal({
                     <div className="pt-2 border-t border-border flex items-center gap-2 text-xs text-muted-foreground">
                       <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
                       <span>
-                        Direct collaboration with senior engineers, clear written scope, and 30-day post-launch warranty.
+                        Direct access to our two-person studio, clear written scope, and 30-day post-launch warranty.
                       </span>
                     </div>
                   </div>

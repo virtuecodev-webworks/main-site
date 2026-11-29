@@ -389,17 +389,20 @@ export default function TumbleDeckShowcase({
             className="td-card"
           >
             {/* src/alt are set in paint() as the slot moves along the deck. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              ref={(el) => {
-                imgRefs.current[j] = el
-              }}
-              alt=""
-              width={720}
-              height={Math.round(720 / aspect)}
-              draggable={false}
-              decoding="async"
-            />
+            {cards[j % cards.length]?.src ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                ref={(el) => {
+                  imgRefs.current[j] = el
+                }}
+                src={cards[j % cards.length]?.src}
+                alt={cards[j % cards.length]?.alt ?? ''}
+                width={720}
+                height={Math.round(720 / aspect)}
+                draggable={false}
+                decoding="async"
+              />
+            ) : null}
           </div>
         ))}
       </div>

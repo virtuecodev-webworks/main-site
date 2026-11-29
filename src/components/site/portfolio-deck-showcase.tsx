@@ -1,13 +1,26 @@
 'use client'
 
 import * as React from 'react'
+import dynamic from 'next/dynamic'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Layers, LayoutGrid } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import TumbleDeckShowcase, {
-  type TumbleCard,
-  type TumbleDeckHandle,
-} from '@/components/ui/tumble-deck-showcase'
+import type { TumbleCard, TumbleDeckHandle } from '@/components/ui/tumble-deck-showcase'
+
+const TumbleDeckShowcase = dynamic(
+  () => import('@/components/ui/tumble-deck-showcase'),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="grid w-full place-items-center bg-muted/20 text-xs text-muted-foreground"
+        style={{ height: 'clamp(480px, 80svh, 880px)' }}
+      >
+        Loading interactive preview…
+      </div>
+    ),
+  },
+)
 import { PortfolioGrid } from '@/components/site/portfolio-grid'
 import { VantraButton } from '@/components/ui/vantra-button'
 import { PROJECT_CATEGORIES, type ProjectCategory } from '@/lib/constants'
@@ -46,7 +59,25 @@ export function PortfolioDeckShowcase({
   const [filter, setFilter] = React.useState<Filter>('all')
   const [viewMode, setViewMode] = React.useState<'deck' | 'grid'>('deck')
   const [activeIndex, setActiveIndex] = React.useState(0)
+  const [deckInView, setDeckInView] = React.useState(false)
+  const deckContainerRef = React.useRef<HTMLDivElement | null>(null)
   const deckRef = React.useRef<TumbleDeckHandle | null>(null)
+
+  React.useEffect(() => {
+    const el = deckContainerRef.current
+    if (!el || deckInView) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setDeckInView(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '300px' },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [deckInView])
 
   const available = React.useMemo(() => {
     const present = new Set(projects.map((project) => project.category))
@@ -208,9 +239,14 @@ export function PortfolioDeckShowcase({
                 {String(visible.length).padStart(2, '0')} )
               </span>
               {active && (
-                <span className="text-xs font-medium text-muted-foreground">
-                  {t(`filters.${active.category}`)} · {active.year}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-primary/40 bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-foreground">
+                    {active.kind === 'concept' ? 'Concept build' : 'Live client site'}
+                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {t(`filters.${active.category}`)} · {active.year}
+                  </span>
+                </div>
               )}
             </div>
 
@@ -240,16 +276,25 @@ export function PortfolioDeckShowcase({
           </div>
 
           {/* 3D Tumble Deck Stage */}
-          <div className="relative z-10">
-            <TumbleDeckShowcase
-              deckRef={deckRef}
-              cards={deckCards}
-              height="clamp(480px, 80svh, 880px)"
-              aspect={1.85}
-              depth={Math.min(5, Math.max(2, deckCards.length - 1))}
-              onActiveIndexChange={setActiveIndex}
-              ariaLabel="Virtue & Co. website portfolio showcase"
-            />
+          <div ref={deckContainerRef} className="relative z-10">
+            {deckInView ? (
+              <TumbleDeckShowcase
+                deckRef={deckRef}
+                cards={deckCards}
+                height="clamp(480px, 80svh, 880px)"
+                aspect={1.85}
+                depth={Math.min(5, Math.max(2, deckCards.length - 1))}
+                onActiveIndexChange={setActiveIndex}
+                ariaLabel="Virtue & Co. website portfolio showcase"
+              />
+            ) : (
+              <div
+                className="grid w-full place-items-center bg-muted/20 text-xs text-muted-foreground"
+                style={{ height: 'clamp(480px, 80svh, 880px)' }}
+              >
+                Scroll to load interactive preview…
+              </div>
+            )}
           </div>
 
           {/* Bottom Active Project Metadata & Action Strip */}
@@ -308,10 +353,10 @@ export function PortfolioDeckShowcase({
                 </div>
               </div>
 
-              {/* Bottom Quick-Jump Progress Pills */}
+              {/* Bottom Quick-Jump Progress Pills (24x24px minimum touch target) */}
               {visible.length > 1 && (
                 <div
-                  className="mt-5 flex items-center justify-center gap-1.5 border-t border-border/50 pt-4"
+                  className="mt-5 flex items-center justify-center gap-0.5 border-t border-border/50 pt-3"
                   role="tablist"
                   aria-label="Select website preview"
                 >
@@ -325,13 +370,18 @@ export function PortfolioDeckShowcase({
                         aria-selected={current}
                         aria-label={`Show ${project.title}`}
                         onClick={() => deckRef.current?.goTo(idx)}
-                        className={cn(
-                          'h-1.5 cursor-pointer rounded-full transition-all duration-300',
-                          current
-                            ? 'w-7 bg-primary'
-                            : 'w-2 bg-foreground/20 hover:bg-foreground/45',
-                        )}
-                      />
+                        className="inline-flex min-h-6 min-w-6 cursor-pointer items-center justify-center p-1"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'block h-1.5 rounded-full transition-all duration-300',
+                            current
+                              ? 'w-7 bg-primary'
+                              : 'w-2 bg-foreground/25 hover:bg-foreground/45',
+                          )}
+                        />
+                      </button>
                     )
                   })}
                 </div>
